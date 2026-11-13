@@ -74,7 +74,7 @@ def footer():
     <div><h4>Kennis</h4>
       <a href="/kennisbank/">Kennisbank</a><a href="/gidsen/">Gidsen</a><a href="/nieuws/">Nieuws</a><a href="/redactie/">Over de redactie</a></div>
     <div><h4>Informatie</h4>
-      <a href="/over/">Over dit platform</a><a href="/contact/">Contact</a><a href="/privacybeleid/">Privacybeleid</a><a href="/cookiebeleid/">Cookiebeleid</a></div>
+      <a href="/over/">Over dit platform</a><a href="/contact/">Contact</a><a href="/partners/">Partners</a><a href="/privacybeleid/">Privacybeleid</a><a href="/cookiebeleid/">Cookiebeleid</a></div>
   </div>
   <div class="foot-bottom"><span>&copy; 2026 {esc(SITE)}</span>
   <span><a href="/contact/">Contact</a> &middot; <a href="/privacybeleid/">Privacy</a> &middot; <a href="/cookiebeleid/">Cookies</a></span></div>
@@ -426,8 +426,18 @@ def p_404():
   <p><a class="btn btn-orange" href="/">Naar de homepage {IC['arrow']}</a> <a class="btn btn-ghost" href="/kennisbank/">Naar de kennisbank</a></p></div></section>"""
     open(os.path.join(OUT,"404.html"),"w",encoding="utf-8").write(h+footer())
 
+def p_partners():
+    path="/partners/"; cc=[("Home","/"),("Partners",path)]
+    ld=[crumb(cc),{"@context":"https://schema.org","@type":"WebPage","@id":BASE+path,"url":BASE+path,"name":"Partners","inLanguage":"nl-NL"}]
+    h=head("Partners | "+SITE,'Externe bronnen over keuring, regelgeving en verkeersveiligheid waar Peugeot Tuning Club naar verwijst.',path,ld)+crumbs_html(cc)
+    h+=f"""<section class="section"><div class="wrap prose"><span class="eyebrow">{IC['wrench']}Partners</span>
+  <h1>Partners</h1>
+  <p class="lead">Peugeot Tuning Club verwijst hier naar externe bronnen over keuring, regelgeving en verkeersveiligheid.</p>
+  <h2>RDW</h2>\n  <p>De RDW stelt de eisen vast voor wijzigingen aan een voertuig en voert de APK-keuring uit. <a href="https://www.rdw.nl" target="_blank" rel="noopener">RDW</a></p>\n  <h2>BOVAG</h2>\n  <p>BOVAG is de brancheorganisatie van autobedrijven en publiceert over onderhoud en garantie. <a href="https://www.bovag.nl" target="_blank" rel="noopener">BOVAG</a></p>\n</div></section>"""
+    write(path,h+footer())
+
 def extras():
-    u=["/","/over/","/redactie/","/kennisbank/","/gidsen/","/nieuws/","/contact/","/privacybeleid/","/cookiebeleid/"]
+    u=["/","/over/","/redactie/","/kennisbank/","/gidsen/","/nieuws/","/contact/","/partners/","/privacybeleid/","/cookiebeleid/"]
     u+=[f"/kennisbank/{s['slug']}/" for s in ITEMS]+[f"/gidsen/{g['slug']}/" for g in GIDSEN]+[f"/nieuws/{a['slug']}/" for a in ARTIKELEN]
     open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{BASE}{x}</loc></url>\n" for x in u)+"</urlset>\n")
     open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
@@ -445,7 +455,7 @@ def main():
     for g in GIDSEN: p_gids(g)
     p_nieuws()
     for a in ARTIKELEN: p_art(a)
-    p_contact(); p_legal(); p_404(); extras()
+    p_contact(); p_partners(); p_legal(); p_404(); extras()
     print("Build klaar in", OUT)
 
 if __name__=="__main__": main()

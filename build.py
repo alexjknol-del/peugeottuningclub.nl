@@ -433,7 +433,7 @@ def p_partners():
     h+=f"""<section class="section"><div class="wrap prose"><span class="eyebrow">{IC['wrench']}Partners</span>
   <h1>Partners</h1>
   <p class="lead">Peugeot Tuning Club verwijst hier naar externe bronnen over keuring, regelgeving en verkeersveiligheid.</p>
-  <h2>RDW</h2>\n  <p>De RDW stelt de eisen vast voor wijzigingen aan een voertuig en voert de APK-keuring uit. <a href="https://www.rdw.nl" target="_blank" rel="noopener">RDW</a></p>\n  <h2>BOVAG</h2>\n  <p>BOVAG is de brancheorganisatie van autobedrijven en publiceert over onderhoud en garantie. <a href="https://www.bovag.nl" target="_blank" rel="noopener">BOVAG</a></p>\n</div></section>"""
+  <h2>RDW</h2>\n  <p>De RDW stelt de eisen vast voor wijzigingen aan een voertuig en voert de APK-keuring uit. <a href="https://www.rdw.nl" target="_blank" rel="noopener">RDW</a></p>\n  <h2>BOVAG</h2>\n  <p>BOVAG is de brancheorganisatie van autobedrijven en publiceert over onderhoud en garantie. <a href="https://www.bovag.nl" target="_blank" rel="noopener">BOVAG</a></p>\n  <h2>Auto-sleutel.nl</h2>\n  <p>Auto-sleutel.nl levert autosleutels, sleutelhoesjes en batterijen voor autosleutels. <a href="https://www.auto-sleutel.nl/batterijen" target="_blank" rel="noopener">Batterij autosleutel</a></p>\n</div></section>"""
     write(path,h+footer())
 
 def extras():
